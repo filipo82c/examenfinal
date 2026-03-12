@@ -34,6 +34,13 @@
     </div>
 </section>
 
+<!--
+    GUIA AGREGAR SECCION NUEVA AL DETALLE:
+    si piden agregar campo como material, marca, envio:
+    1. dentro de section.info agregar div con clase rating o descripcion
+    2. ejemplo: div class=rating + img estrella + span con el texto
+    3. el CSS de .rating ya esta en detail.css, reutilizarlo
+-->
 <!-- informacion del producto -->
 <section class="info">
 
@@ -58,6 +65,23 @@
         clothes <strong>Read More. . .</strong>
     </p>
 
+    <!--
+    GUIA FORMULARIO / SELECTOR:
+    si piden agregar inputs de texto usar este patron:
+    div class=input-group
+      label Nombre del campo /label
+      input type=text/email/password id=miInput placeholder=texto
+    /div
+    CSS necesario:
+    .input-group display flex | flex-direction column | gap 6px
+    .input-group label font-size 13px | font-weight 600 | color #1A1A2E
+    .input-group input padding 14px 16px | border 1.5px solid #E0E0E8 | border-radius 12px | font-size 14px | outline none | background #F7F7F9
+    .input-group input:focus border-color #1A1A2E | background #fff
+
+    GUIA TOGGLE ACTIVO (tallas colores categorias):
+    el JS del script de abajo maneja esto automaticamente con classList.add/remove active
+    para nuevo grupo de botones: agregar clase nueva y duplicar el forEach del script
+-->
     <!-- talla y color -->
     <div class="opciones">
         <div class="opcion-grupo">

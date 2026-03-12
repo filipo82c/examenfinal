@@ -30,7 +30,22 @@
     <section class="search">
         <div class="search-bar">
             <img src="storage/img/BusquedaIcon.png" alt="buscar" class="search-icon">
-            <input type="search" placeholder="Search clothes...">
+            <!--
+            GUIA BUSCADOR FUNCIONAL:
+            1. agregar id="buscador" y oninput="filtrar()" al input
+            2. agregar antes de /body:
+            script
+              function filtrar() {
+                const texto = document.getElementById("buscador").value.toLowerCase();
+                document.querySelectorAll(".product-card").forEach(card => {
+                  const nombre = card.querySelector("h4").textContent.toLowerCase();
+                  const contenedor = card.closest("a") || card;
+                  contenedor.style.display = nombre.includes(texto) ? "" : "none";
+                });
+              }
+            /script
+            -->
+            <input type="search" placeholder="Search clothes..." id="buscador" oninput="filtrar()">
         </div>
         <button class="filter-btn">
             <img src="storage/img/SettingsIcon.png" alt="filtros">
@@ -52,12 +67,29 @@
             <img src="storage/img/CamisaIcon.png" alt="">
             <a href="#">T-Shirt</a>
         </li>
+        <!--
+        GUIA NUEVA CATEGORIA:
+        1. duplicar este li
+        2. cambiar el img src por el icono que corresponda
+        3. agregar a href=# con el nombre adentro
+        4. para que se active al hacer click ya esta el CSS con .active
+        -->
         <li>
             <img src="storage/img/JeansIcon.png" alt="">
+            <a href="#">Jeans</a>
         </li>
     </ul>
 </section>
 
+<!--
+    GUIA AGREGAR PRODUCTO NUEVO:
+    1. duplicar el article.product-card de abajo
+    2. cambiar src de la img por LibraryProduct3.png o LibraryProduct4.png
+    3. cambiar el h4 con el nombre del producto
+    4. cambiar el h6 con la categoria
+    5. cambiar el precio en li strong
+    6. si tiene link al detalle: envolver en a href="views/detail.html" class="product-link"
+-->
 <section class="productos">
 
     <article class="product-card">
@@ -149,20 +181,39 @@
 </section>
 
 <nav class="bottom-nav">
+    <!--
+    GUIA CONECTAR BOTONES DEL NAV:
+    si piden que el nav lleve a una pagina nueva, agregar onclick al button asi:
+    onclick="window.location.href='views/NOMBRE.html'"
+    ejemplo perfil:   onclick="window.location.href='views/profile.html'"
+    ejemplo favoritos: onclick="window.location.href='views/favorites.html'"
+    ejemplo carrito:  onclick="window.location.href='views/checkout.html'"
+    -->
     <button class="nav-btn active" aria-label="Inicio">
         <img src="storage/img/CasaIcon.png" alt="inicio">
     </button>
-    <button class="nav-btn" aria-label="Carrito">
+    <button class="nav-btn" aria-label="Carrito" onclick="window.location.href='views/checkout.html'"> <!-- si piden conectar carrito: este onclick ya esta listo -->
         <img src="storage/img/BolsoIcon.png" alt="carrito">
         <span class="nav-badge"></span>
     </button>
-    <button class="nav-btn" aria-label="Favoritos">
+    <button class="nav-btn" aria-label="Favoritos" onclick="window.location.href='views/favorites.html'"> <!-- si piden pagina favoritos: 1.crear views/favorites.html 2.crear css/favorites.css 3.este onclick ya esta listo -->
         <img src="storage/img/HeartIcon.png" alt="favoritos">
     </button>
-    <button class="nav-btn" aria-label="Perfil">
+    <button class="nav-btn" aria-label="Perfil" onclick="window.location.href='views/profile.html'"> <!-- si piden pagina perfil: 1.crear views/profile.html 2.crear css/profile.css 3.este onclick ya esta listo -->
         <img src="storage/img/CuentaIcon.png" alt="perfil">
     </button>
 </nav>
 
+<script>
+  /* buscador funcional - ya conectado al input de arriba */
+  function filtrar() {
+    const texto = document.getElementById("buscador").value.toLowerCase();
+    document.querySelectorAll(".product-card").forEach(card => {
+      const nombre = card.querySelector("h4").textContent.toLowerCase();
+      const contenedor = card.closest("a") || card;
+      contenedor.style.display = nombre.includes(texto) ? "" : "none";
+    });
+  }
+</script>
 </body>
 </html>

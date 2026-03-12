@@ -28,6 +28,16 @@
     </button>
 </div>
 
+<!--
+    GUIA AGREGAR PRODUCTO AL CARRITO:
+    1. duplicar el div.cart-item de abajo
+    2. cambiar img src, h4 nombre, p categoria, strong precio
+    3. cambiar los onclick de qty-btn a cambiar(3,-1) y cambiar(3,1)
+    4. agregar id="qty3" al span
+    5. en el script agregar: const PRECIO3 = 99.99; let q3 = 1;
+    6. en funcion cambiar agregar else if item===3
+    7. en funcion actualizar sumar PRECIO3*q3 al total
+-->
 <!-- PRODUCTOS -->
 <section class="cart-items">
 
@@ -119,6 +129,15 @@
     <button class="btn-pay" onclick="abrirModal()">Pay</button>
 </div>
 
+<!--
+    GUIA REUSAR MODAL EN OTRA PAGINA:
+    1. copiar el div.modal-overlay completo a la pagina nueva
+    2. copiar el CSS del modal de checkout.css a el css nuevo
+    3. agregar onclick="document.getElementById('modal').classList.add('show')" al boton que lo abre
+    4. el boton de cerrar ya tiene onclick=cerrarModal() pero necesita el script:
+       function cerrarModal() { document.getElementById('modal').classList.remove('show'); }
+    cambiar el texto del h2 y p segun lo que necesites mostrar
+-->
 <!-- MODAL CONFIRMACIÓN -->
 <div class="modal-overlay" id="modal">
     <div class="modal-sheet">

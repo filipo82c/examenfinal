@@ -38,7 +38,13 @@ body {
     height: 16px;
 }
 
-/* contenedor de la imagen principal del producto */
+/*
+    GUIA IMAGEN CON BOTONES FLOTANTES:
+    el truco es position relative en el contenedor y position absolute en los botones
+    .hero position relative - el contenedor
+    .hero-btns position absolute top 16px left 16px right 16px - flotan encima
+    para reusar en otra pagina: el padre necesita position relative obligatorio
+*/
 .hero {
     position: relative;
     width: 100%;
@@ -184,7 +190,14 @@ body {
     cursor: pointer;
 }
 
-/* tallas y colores van lado a lado */
+/*
+    GUIA NUEVA OPCION DE SELECCION (talla/color/material):
+    1. dentro de div.opciones agregar div.opcion-grupo nuevo
+    2. agregar h6 con el titulo
+    3. agregar div con clase nueva y los botones adentro
+    4. en el script duplicar el forEach cambiando la clase
+    CSS ya disponible: .opciones display flex gap 40px | .opcion-grupo h6 font-size 13px
+*/
 .opciones {
     display: flex;
     gap: 40px;

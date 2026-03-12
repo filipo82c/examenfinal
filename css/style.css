@@ -1,3 +1,5 @@
+/* COLORES: negro #1A1A2E | gris borde #E0E0E8 | fondo input #F7F7F9 | texto gris #888 | fondo pagina #F0F0F5 | rojo badge #FF4D6D */
+/* RUTAS desde index: css/ y storage/img/ | RUTAS desde views/: ../css/ y ../storage/img/ y ../index.html */
 /* para que el padding y border no arruinen el tamaño de los elementos */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -198,7 +200,13 @@ header {
     filter: brightness(0) invert(1);
 }
 
-/* grid de 2 columnas para los productos */
+/*
+    GUIA CAMBIAR COLUMNAS DEL GRID:
+    movil: grid-template-columns: 1fr 1fr  (2 columnas)
+    tablet @768px: grid-template-columns: 1fr 1fr 1fr  (3 columnas)
+    pc @1024px: grid-template-columns: repeat(4, 1fr)  (4 columnas)
+    para 1 columna: grid-template-columns: 1fr
+*/
 .productos {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -206,7 +214,13 @@ header {
     padding: 8px 20px 20px;
 }
 
-/* cada tarjeta tiene sombra suave y esquinas redondeadas */
+/*
+    GUIA PAGINA NUEVA - CSS BASE que necesita todo .css nuevo:
+    1. reset: *, *::before, *::after box-sizing border-box margin 0 padding 0
+    2. body: font-family Arial | background #fff | color #1A1A2E | max-width 390px | margin 0 auto | min-height 100vh | padding-bottom 100px
+    3. copiar status-bar, status-icons, top-bar, circle-btn, home-bar de este archivo o de checkout.css
+    4. btn-primary: width 100% | padding 18px | background #1A1A2E | color #fff | border none | border-radius 999px | font-size 16px | font-weight 700 | cursor pointer
+*/
 .product-card {
     background: #ffffff;
     border-radius: 16px;
